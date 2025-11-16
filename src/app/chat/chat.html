@@ -1,0 +1,41 @@
+<div class="chat-wrapper">
+  <div class="floating-particles"></div>
+
+  <!-- HEADER -->
+  <div class="chat-header">
+    <h2>Nearby Chat</h2>
+    <div class="user-tag">
+      <span>Logged in as: <strong>{{ username }}</strong></span>
+      <div class="connection-status" title="Connected"></div>
+    </div>
+  </div>
+
+  <!-- MESSAGES -->
+  <div class="messages" #scrollContainer>
+    <div *ngFor="let m of messages"
+         [ngClass]="m.user === username ? 'me' : 'other'"
+         class="message-row">
+
+      <div class="bubble">
+        <div class="meta">
+          <span class="name">{{ m.user }}</span>
+          <span class="time">{{ m.ts | date:'h:mm a' }}</span>
+        </div>
+        <div class="text">{{ m.text }}</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INPUT BAR -->
+  <div class="input-bar">
+    <input type="text" 
+           [formControl]="text" 
+           placeholder="Type your message..."
+           (keydown.enter)="send()">
+    <button (click)="send()" 
+            [disabled]="!text.value?.trim()">
+      Send
+    </button>
+  </div>
+
+</div>

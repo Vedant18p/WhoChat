@@ -1,0 +1,21 @@
+<div class="username-card">
+  <h2>Enter Your Username</h2>
+  
+  <input 
+    [(ngModel)]="username" 
+    placeholder="Your name..." 
+    (keydown.enter)="save()"
+  />
+
+  <button 
+    (click)="save()" 
+    [disabled]="!username.trim()"
+  >
+    Continue
+  </button>
+
+  <div class="card-status">
+    <div class="status-dot"></div>
+    <div class="status-text">Ready to connect</div>
+  </div>
+</div>

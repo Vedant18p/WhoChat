@@ -1,0 +1,243 @@
+.username-card {
+  max-width: 420px;
+  margin: 100px auto;
+  padding: 48px 40px;
+  background: 
+    radial-gradient(ellipse at 20% 20%, rgba(120, 119, 198, 0.15) 0%, transparent 40%),
+    radial-gradient(ellipse at 80% 80%, rgba(255, 215, 0, 0.1) 0%, transparent 40%),
+    linear-gradient(135deg, rgba(10, 10, 15, 0.9) 0%, rgba(26, 26, 46, 0.95) 100%);
+  border-radius: 24px;
+  border: 1px solid rgba(255, 215, 0, 0.15);
+  box-shadow: 
+    0 24px 80px rgba(0, 0, 0, 0.4),
+    0 8px 32px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(40px) saturate(180%);
+  font-family: 'Inter', 'SF Pro Display', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, 
+      transparent 0%, 
+      rgba(255, 215, 0, 0.4) 50%, 
+      transparent 100%);
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, 
+      rgba(255, 215, 0, 0.05) 0%, 
+      transparent 70%);
+    animation: rotate 20s linear infinite;
+    pointer-events: none;
+  }
+
+  @keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+}
+
+.username-card h2 {
+  font-size: 28px;
+  font-weight: 300;
+  color: #ffffff;
+  text-align: center;
+  margin: 0 0 8px 0;
+  letter-spacing: 1.2px;
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 2px;
+    background: linear-gradient(90deg, 
+      transparent 0%, 
+      #ffd700 50%, 
+      transparent 100%);
+  }
+}
+
+.username-card input {
+  padding: 20px 24px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.05);
+  color: white;
+  font-size: 16px;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  backdrop-filter: blur(20px);
+  letter-spacing: 0.3px;
+  margin-top: 24px;
+
+  &::placeholder {
+    color: #666;
+    font-weight: 300;
+    letter-spacing: 0.2px;
+  }
+
+  &:focus {
+    outline: none;
+    border-color: rgba(255, 215, 0, 0.5);
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: 
+      0 0 0 4px rgba(255, 215, 0, 0.1),
+      inset 0 2px 8px rgba(255, 215, 0, 0.05);
+    transform: translateY(-2px);
+  }
+
+  &:hover {
+    border-color: rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.07);
+    transform: translateY(-1px);
+  }
+}
+
+.username-card button {
+  padding: 20px 32px;
+  background: linear-gradient(135deg, 
+    rgba(255, 215, 0, 0.9) 0%, 
+    rgba(184, 134, 11, 0.8) 100%);
+  border: none;
+  border-radius: 16px;
+  color: #0a0a0f;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: 0.5px;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  margin-top: 16px;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, 
+      transparent, 
+      rgba(255, 255, 255, 0.4), 
+      transparent);
+    transition: left 0.6s;
+  }
+
+  &:hover:not(:disabled) {
+    transform: translateY(-3px);
+    box-shadow: 
+      0 12px 40px rgba(255, 215, 0, 0.4),
+      0 6px 20px rgba(255, 215, 0, 0.3);
+
+    &::before {
+      left: 100%;
+    }
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 
+      0 6px 20px rgba(255, 215, 0, 0.3),
+      0 3px 12px rgba(255, 215, 0, 0.2);
+  }
+
+  &:disabled {
+    background: rgba(100, 100, 100, 0.3);
+    color: rgba(255, 255, 255, 0.3);
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+}
+
+// Subtle floating animation for the entire card
+@keyframes floatCard {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.username-card {
+  animation: floatCard 6s ease-in-out infinite;
+}
+
+// Status indicator for the card
+.card-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 16px;
+  padding: 12px;
+  background: rgba(255, 215, 0, 0.05);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 215, 0, 0.1);
+
+  .status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #ffd700;
+    box-shadow: 0 0 12px rgba(255, 215, 0, 0.6);
+    animation: pulse 2s infinite;
+
+    @keyframes pulse {
+      0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+      50% {
+        opacity: 0.7;
+        transform: scale(1.2);
+      }
+    }
+  }
+
+  .status-text {
+    font-size: 12px;
+    color: rgba(255, 215, 0, 0.8);
+    font-weight: 500;
+    letter-spacing: 0.3px;
+  }
+}
+
+// Responsive design
+@media (max-width: 480px) {
+  .username-card {
+    margin: 60px 20px;
+    padding: 40px 24px;
+    max-width: none;
+  }
+  
+  .username-card h2 {
+    font-size: 24px;
+  }
+  
+  .username-card input,
+  .username-card button {
+    padding: 18px 20px;
+  }
+}
